@@ -1,50 +1,20 @@
-# Mergington High School Activities API
+# Clearpath — confidential case review prototype
 
-A super simple FastAPI application that allows students to view and sign up for extracurricular activities.
+A responsive frontend concept for a confidential complaint and concern intake service, built with the repository's existing FastAPI static-file app.
 
-## Features
+## Run locally
 
-- View all available extracurricular activities
-- Sign up for activities
+From the repository root:
 
-## Getting Started
+```bash
+pip install -r requirements.txt
+python src/app.py
+```
 
-1. Install the dependencies:
+Open <http://localhost:8000>.
 
-   ```
-   pip install fastapi uvicorn
-   ```
+## Important: prototype only
 
-2. Run the application:
+The report form is a UI prototype. It validates required fields and displays a preview confirmation, but deliberately does **not** transmit or save any report data. Do not collect real complaints with this version. The current FastAPI application is not a secure case-management backend.
 
-   ```
-   python app.py
-   ```
-
-3. Open your browser and go to:
-   - API documentation: http://localhost:8000/docs
-   - Alternative documentation: http://localhost:8000/redoc
-
-## API Endpoints
-
-| Method | Endpoint                                                          | Description                                                         |
-| ------ | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
-| GET    | `/activities`                                                     | Get all activities with their details and current participant count |
-| POST   | `/activities/{activity_name}/signup?email=student@mergington.edu` | Sign up for an activity                                             |
-
-## Data Model
-
-The application uses a simple data model with meaningful identifiers:
-
-1. **Activities** - Uses activity name as identifier:
-
-   - Description
-   - Schedule
-   - Maximum number of participants allowed
-   - List of student emails who are signed up
-
-2. **Students** - Uses email as identifier:
-   - Name
-   - Grade level
-
-All data is stored in memory, which means data will be reset when the server restarts.
+Before accepting real reports, connect an appropriately secured backend and review the threat model, authorization, encryption, data retention and deletion, audit logging, access controls, abuse prevention, emergency guidance, and applicable privacy/legal requirements. Do not promise anonymity or confidentiality beyond what the implemented service can guarantee.

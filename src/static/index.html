@@ -3,48 +3,109 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mergington High School Activities</title>
+    <meta name="theme-color" content="#f6f7f3" />
+    <meta name="description" content="A confidential, thoughtful way to raise a concern for independent review." />
+    <title>Clearpath — Speak up, safely</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header>
-      <h1>Mergington High School</h1>
-      <h2>Extracurricular Activities</h2>
+    <div class="prototype-notice" role="note">
+      <span class="notice-dot" aria-hidden="true"></span>
+      <span><strong>Website preview</strong> — reports entered here are not sent or saved.</span>
+      <a href="#privacy-note">Learn more</a>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Clearpath home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5 27 8v7.2c0 6.5-4.5 10.7-11 13.3C9.5 25.9 5 21.7 5 15.2V8l11-4.5Z" stroke="currentColor" stroke-width="1.8"/><path d="m11.5 15.8 3 3 6-6.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>clearpath<span class="brand-period">.</span></span>
+      </a>
+      <nav class="header-links" aria-label="Main navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="#privacy-note">Privacy & safety</a>
+        <a class="track-link" href="#case-status"><span class="track-icon" aria-hidden="true">↗</span> Track a report</a>
+      </nav>
+      <a class="mobile-track" href="#case-status" aria-label="Track a report">Track <span aria-hidden="true">↗</span></a>
     </header>
 
-    <main>
-      <section id="activities-container">
-        <h3>Available Activities</h3>
-        <div id="activities-list">
-          <!-- Activities will be loaded here -->
-          <p>Loading activities...</p>
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> INDEPENDENT CASE REVIEW</div>
+          <h1 id="hero-title">Your voice matters.<br /><span>Your safety comes first.</span></h1>
+          <p>Share a concern in your own words. Our secure review process is designed to treat every report with care, respect, and discretion.</p>
+          <div class="hero-assurances">
+            <div class="assurance"><span class="assurance-icon lock-icon" aria-hidden="true">⌑</span><span>Private by design</span></div>
+            <div class="assurance"><span class="assurance-icon people-icon" aria-hidden="true">◎</span><span>Reviewed by people</span></div>
+            <div class="assurance"><span class="assurance-icon clock-icon" aria-hidden="true">◷</span><span>At your pace</span></div>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-card"><div class="art-card-top"><span class="art-shield">✓</span><span class="art-card-label">A safe space to be heard</span></div><div class="art-lines"><i></i><i></i><i></i></div><div class="art-card-foot"><span class="art-avatar">C</span><span>Confidential case review</span><span class="art-check">✓</span></div></div>
+          <span class="art-spark spark-a">✳</span><span class="art-spark spark-b">✦</span><span class="art-leaf leaf-a"></span><span class="art-leaf leaf-b"></span>
         </div>
       </section>
 
-      <section id="signup-container">
-        <h3>Sign Up for an Activity</h3>
-        <form id="signup-form">
-          <div class="form-group">
-            <label for="email">Student Email:</label>
-            <input type="email" id="email" required placeholder="your-email@mergington.edu" />
+      <section class="content-grid" aria-label="Report a concern">
+        <div class="form-column">
+          <div class="section-heading">
+            <div><div class="eyebrow section-eyebrow"><span class="eyebrow-line"></span> START A REPORT</div><h2>Tell us what happened</h2></div>
+            <span class="required-note"><span>*</span> Required</span>
           </div>
-          <div class="form-group">
-            <label for="activity">Select Activity:</label>
-            <select id="activity" required>
-              <option value="">-- Select an activity --</option>
-              <!-- Activity options will be loaded here -->
-            </select>
-          </div>
-          <button type="submit">Sign Up</button>
-        </form>
-        <div id="message" class="hidden"></div>
+          <p class="form-intro">You can share as much or as little as you're comfortable with. Fields marked with an asterisk are required.</p>
+
+          <form id="report-form" novalidate>
+            <fieldset class="form-section">
+              <legend><span class="step-number">01</span> About your concern</legend>
+              <div class="field">
+                <label for="category">What is your concern about? <span class="required-star">*</span></label>
+                <div class="select-wrap"><select id="category" name="category" required><option value="" disabled selected>Select a category</option><option>Harassment or bullying</option><option>Discrimination</option><option>Retaliation</option><option>Safety or wellbeing</option><option>Fraud or misuse of resources</option><option>Conflict of interest</option><option>Other concern</option></select><span class="select-chevron" aria-hidden="true">⌄</span></div>
+              </div>
+              <div class="field-row">
+                <div class="field"><label for="when">When did this happen?</label><div class="input-with-icon"><input id="when" name="when" type="date" /><span class="field-icon" aria-hidden="true">▦</span></div><span class="field-hint">An approximate date is okay.</span></div>
+                <div class="field"><label for="where">Where did it happen?</label><input id="where" name="where" type="text" placeholder="Location, team, or online" maxlength="120" /></div>
+              </div>
+              <div class="field"><label for="details">Please describe what happened <span class="required-star">*</span></label><textarea id="details" name="details" rows="6" minlength="20" maxlength="5000" placeholder="Include what you feel comfortable sharing, such as what happened, who was involved, and whether anyone else may have seen it." required></textarea><div class="textarea-meta"><span>Specific details can help us understand your concern.</span><span id="char-count">0 / 5000</span></div></div>
+              <div class="field"><label for="people">Anyone else involved or who may have witnessed it?</label><input id="people" name="people" type="text" placeholder="Names or roles, if you know them" maxlength="300" /></div>
+            </fieldset>
+
+            <fieldset class="form-section identity-section">
+              <legend><span class="step-number">02</span> How should we follow up?</legend>
+              <p class="section-description">You can share your name or submit a report without identifying yourself.</p>
+              <div class="identity-options">
+                <label class="identity-option"><input type="radio" name="identity" value="anonymous" checked /><span class="radio-custom"></span><span class="option-copy"><strong>I'd like to stay anonymous</strong><small>No name or contact details required</small></span><span class="option-symbol" aria-hidden="true">◌</span></label>
+                <label class="identity-option"><input type="radio" name="identity" value="contact" /><span class="radio-custom"></span><span class="option-copy"><strong>I'm comfortable sharing my details</strong><small>So the review team can follow up</small></span><span class="option-symbol contact-symbol" aria-hidden="true">↗</span></label>
+              </div>
+              <div id="contact-fields" class="contact-fields hidden" aria-live="polite">
+                <div class="field-row"><div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" placeholder="Name (optional)" maxlength="120" /></div><div class="field"><label for="email">Email address <span class="required-star contact-required hidden">*</span></label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" /></div></div>
+                <p class="field-hint">Your contact information would only be used to follow up on this report.</p>
+              </div>
+            </fieldset>
+
+            <div class="privacy-callout" id="privacy-note"><span class="callout-icon" aria-hidden="true">✳</span><div><strong>Your privacy matters.</strong><p>Only share details you're comfortable providing. In a live service, access and retention should be limited to authorized case reviewers under a clear privacy policy.</p></div></div>
+            <label class="consent-row"><input id="consent" type="checkbox" required /><span class="checkbox-custom"></span><span>I understand this preview does not submit or store my report. <span class="required-star">*</span></span></label>
+            <button class="submit-button" type="submit"><span>Preview my report</span><span class="button-arrow" aria-hidden="true">→</span></button>
+            <p class="secure-caption"><span aria-hidden="true">⌑</span> Preview only — no information leaves this page.</p>
+          </form>
+          <section id="confirmation" class="confirmation hidden" aria-live="polite" tabindex="-1"><span class="confirmation-icon" aria-hidden="true">✓</span><div class="eyebrow section-eyebrow"><span class="eyebrow-line"></span> PREVIEW READY</div><h2>Your report preview is ready.</h2><p>This is a design prototype. Nothing you entered was transmitted or saved, and no case has been opened. A secure, authorized case-management service must be connected before this form can accept real complaints.</p><button id="edit-report" class="edit-button" type="button">← Back to report</button></section>
+        </div>
+
+        <aside class="sidebar">
+          <section class="side-card how-card" id="how-it-works"><div class="side-card-heading"><span class="side-icon" aria-hidden="true">✳</span><h3>What happens next?</h3></div><div class="timeline"><div class="timeline-item"><span class="timeline-marker">1</span><div><strong>Share your concern</strong><p>Tell us what feels important. You choose how much to share.</p></div></div><div class="timeline-item"><span class="timeline-marker">2</span><div><strong>A trained reviewer listens</strong><p>Reports are assessed thoughtfully and routed with discretion.</p></div></div><div class="timeline-item"><span class="timeline-marker">3</span><div><strong>We agree on next steps</strong><p>If you leave contact details, a reviewer can discuss options with you.</p></div></div></div></section>
+          <section class="side-card safety-card"><span class="safety-icon" aria-hidden="true">!</span><div><h3>Need help right now?</h3><p>This service is not an emergency response. If you or someone else is in immediate danger, contact your local emergency services.</p></div></section>
+          <section class="side-card track-card" id="case-status"><div class="track-art" aria-hidden="true"><span>↗</span></div><div><h3>Already made a report?</h3><p>In a live service, your case reference would let you check for updates securely.</p><a href="#top" class="track-action">Case tracking is not available in this preview <span aria-hidden="true">→</span></a></div></section>
+          <p class="sidebar-foot">A thoughtful process starts with listening.<span>You're in control of what you share.</span></p>
+        </aside>
       </section>
     </main>
 
-    <footer>
-      <p>&copy; 2023 Mergington High School</p>
-    </footer>
-
+    <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">✓</span><span>clearpath<span class="brand-period">.</span></span></a><span>Independent review. Human care.</span><a href="#privacy-note">Privacy & safety</a></footer>
     <script src="app.js"></script>
   </body>
 </html>
